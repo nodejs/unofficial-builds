@@ -29,8 +29,12 @@ if [ "$major" -ge 26 ]; then
   config_flags="$config_flags --v8-enable-temporal-support"
 fi
 
-# Link each GYP toolset with the archive the Cargo shim built for it.
-if [ -f deps/crates/crates.gyp ]; then
+# Node 26.14+ builds the host and target Rust archives separately with Cargo.
+if grep -qs 'cargo_cross_compiling' deps/crates/crates.gyp; then
+  export CARGO_BUILD_TARGET=aarch64-unknown-linux-gnu
+  export PATH="/opt/rust/bin:$PATH"
+elif [ -f deps/crates/crates.gyp ]; then
+  # Older releases need the Cargo shim and matching link paths for each toolset.
   python3 - <<'GYPPATCH'
 import re
 from pathlib import Path
