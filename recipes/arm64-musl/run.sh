@@ -37,11 +37,16 @@ if [ "${major#v}" -ge 26 ]; then
   config_flags="$config_flags --v8-enable-temporal-support"
 fi
 
-# gyp emits one shared node_crates archive for host and target toolsets; one
-# archive cannot serve two architectures. Point each toolset at its own
-# triple's build (the cargo shim in the image builds both). Skipped silently
-# on versions without the rust crates (Node < 26).
-if [ -f deps/crates/crates.gyp ]; then
+# Node 26.14+ builds the host and target Rust archives itself; configure needs
+# the target triple, and the real cargo must shadow the shim.
+if grep -qs 'cargo_cross_compiling' deps/crates/crates.gyp; then
+  export CARGO_BUILD_TARGET=aarch64-unknown-linux-musl
+  export PATH="/opt/rust/bin:$PATH"
+# Earlier Node 26 releases emit one shared node_crates archive for host and
+# target toolsets; one archive cannot serve two architectures. Point each
+# toolset at its own triple's build (the cargo shim in the image builds both).
+# Skipped silently on versions without the rust crates (Node < 26).
+elif [ -f deps/crates/crates.gyp ]; then
   python3 - <<'GYPPATCH'
 import re
 path = 'deps/crates/crates.gyp'
