@@ -32,6 +32,7 @@ Native addons built for official Node.js binaries may be incompatible with unoff
 * **linux-x64-musl**: Linux x64 binaries compiled against [musl libc](https://www.musl-libc.org/). Primarily useful for users of Alpine Linux. These Node.js builds require the `libstdc++` package to be installed on Alpine Linux, which is not installed by default. You can add this by running `apk add libstdc++`.
 * **linux-arm64-musl**: Linux arm64 binaries compiled against [musl libc](https://www.musl-libc.org/). Primarily useful for users of Alpine Linux on arm64 hardware (e.g. Apple Silicon, AWS Graviton). Requires `libstdc++` on Alpine (`apk add libstdc++`).
 * **linux-x64-glibc-217**: Linux x64, compiled with glibc 2.17 to support [older Linux distros](https://en.wikipedia.org/wiki/Glibc#Version_history), QNAP QTS 4.x and 5.x, Synology DSM 7, and other environments where a newer glibc is unavailable.
+* **linux-arm64-glibc-217**: Linux arm64, compiled with glibc 2.17 to support older Linux distros and other environments where a newer glibc is unavailable. Built natively on CentOS 7 arm64 (AltArch).
 * **linux-x64-debug**: Linux x64 `Debug` binaries compiled with `--gdb --debug --debug-node` enabled so that they include debug symbols for native module and core node debugging. Tarballs replace the Release `node` with a Debug built binary. Designed with GitHub Actions `actions/setup-node` in mind for investigating CI segfaults.
 * **linux-x64-pointer-compression**: Linux x64 binaries compiled with V8 pointer compression enabled (`--experimental-enable-pointer-compression`).
 * **linux-arm64-pointer-compression**: Linux ARM64 binaries cross-compiled on amd64 Ubuntu 24.04 (glibc 2.39) with GCC 14 and `--experimental-enable-pointer-compression`. The V8 heap is limited to 4 GiB.
@@ -59,6 +60,7 @@ Builds are published at <https://unofficial-builds.nodejs.org/download/release/>
 | linux-riscv64 | >= v17 | Note: 26 will require [extra CXXFLAGS](https://github.com/nodejs/build/issues/4099#issuecomment-3619150119) |
 | linux-riscv64-pointer-compression | >= v22 | Built with clang instead of GCC ([#222]) |
 | linux-x64-glibc-217 | v18 - v23 | v24+: Python too old in CentOS 7 container ([#177], [#176]) |
+| linux-arm64-glibc-217 | v18 - v26 | CentOS 7 arm64 (glibc 2.17); built natively (requires arm64 Docker host or QEMU binfmt) |
 | linux-x64-debug | v18 - v23 | v24+: C++ compiler too old ([#180]) |
 | linux-x64-pointer-compression | v14 - v22 | v23+: CentOS 7 toolchain too old ([#155], [#158]) |
 | linux-arm64-pointer-compression | v22.17+, v24.2+, v26.x | Added in [#260] |

@@ -3,7 +3,7 @@
 # install-node.sh: download and install an official Node.js build from
 # nodejs.org, or an unofficial-builds.nodejs.org build for some platforms the
 # official project does not cover (musl/Alpine, ARMv6/Raspberry Pi, RISC-V,
-# LoongArch, old-glibc x64 systems). YMMV, caveat emptor, etc.
+# LoongArch, old-glibc x64/arm64 systems). YMMV, caveat emptor, etc.
 #
 # The download is verified against the publisher's SHASUMS256.txt before
 # anything is written to the target directory.
@@ -30,8 +30,8 @@ Usage: install-node.sh [options]
   -n, --nightly            install the latest nightly instead of a release
   -r, --rc                 install the latest release candidate
   -p, --platform <name>    force a platform variant instead of auto-detecting,
-                           e.g. x64-glibc-217, x64-musl, arm64-musl, x64,
-                           armv6l, riscv64, loong64
+                           e.g. x64-glibc-217, arm64-glibc-217, x64-musl,
+                           arm64-musl, x64, armv6l, riscv64, loong64
   -d, --dir <path>         install prefix (default: /usr/local)
   -y, --yes                install without prompting
       --dry-run            resolve and print the download URL, install nothing
@@ -90,7 +90,13 @@ if [ -z "$platform" ]; then
           fi
           ;;
         aarch64|arm64)
-          if is_musl; then platform=arm64-musl; else platform=arm64; fi
+          if is_musl; then
+            platform=arm64-musl
+          elif glibc_too_old; then
+            platform=arm64-glibc-217
+          else
+            platform=arm64
+          fi
           ;;
         armv6l)          platform=armv6l;;
         armv7l)          platform=armv7l;;
