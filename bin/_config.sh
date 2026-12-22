@@ -2,11 +2,13 @@
 # most popular/important ones first. Recipes with a should-build.sh that gates
 # them out for a given version are skipped instantly.
 #
-# centos7-toolchain is a shared base image, not a build recipe: it must be
-# listed before the recipes that FROM it so prepare-images.sh builds it first,
-# and its should-build.sh always declines so build.sh never runs it.
+# centos7-toolchain and centos7-toolchain-arm64 are shared base images, not
+# build recipes: they must be listed before the recipes that FROM them so
+# prepare-images.sh builds them first, and their should-build.sh always
+# declines so build.sh never runs them.
 recipes=(
   "centos7-toolchain"
+  "centos7-toolchain-arm64"
 
   # Active recipes, ordered by likely popularity
   "headers"
@@ -15,6 +17,7 @@ recipes=(
   "loong64"
   "riscv64-pointer-compression"
   "x64-glibc-217"           # CentOS 7 + GCC 15/Python built from source
+  "arm64-glibc-217"         # CentOS 7 arm64 + GCC 15/Python built from source
   "x64-pointer-compression" # CentOS 7 + GCC 15/Python built from source
   "arm64-pointer-compression" # v22.17+, v24.2+, v26
 

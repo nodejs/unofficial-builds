@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+
+set -e
+set -x
+
+sed -i 's/mirrorlist/#mirrorlist/g' /etc/yum.repos.d/CentOS-*
+sed -i 's|#baseurl=http://mirror.centos.org|baseurl=https://vault.centos.org|g' /etc/yum.repos.d/CentOS-*
+yum install -y epel-release  # Adds extra repos
+yum upgrade -y
+
+yum install -y bzip2         # Required to compile gcc
+yum install -y bzip2-devel   # Required by Python's bz2 module (Node configure)
+yum install -y xz-devel      # Required by Python's lzma module (Node configure)
+yum install -y zlib-devel    # Required by Python's zlib module
+yum install -y libffi-devel  # Required by Python's ctypes module
+yum install -y gcc-c++       # Required to compile Node.js v7-
+yum install -y make          # Allows compilation
+yum install -y ccache        # Allows caching
+yum install -y devtoolset-12 # Includes gcc 12.1.1
