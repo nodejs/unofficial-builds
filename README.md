@@ -39,6 +39,8 @@ Native addons built for official Node.js binaries may be incompatible with unoff
 * **linux-riscv64**: Linux RISC-V 64-bit, cross-compiled on Ubuntu 24.04 with GCC 14.
 * **linux-riscv64-pointer-compression**: Linux RISC-V 64-bit, cross-compiled on Ubuntu 24.04 with clang-19 and  --experimental-pointer-compression enabled to reduce RAM usage.
 * **linux-loong64**: Linux LoongArch64, cross-compiled with the Loongson toolchain.
+* **openharmony-arm64**: OpenHarmony ARM64 binaries, cross-compiled on amd64 Ubuntu 24.04 with the OpenHarmony 7.0 SDK and LLVM 19. Temporal support is disabled.
+* **openharmony-x64**: OpenHarmony x64 binaries, cross-compiled on amd64 Ubuntu 24.04 with the OpenHarmony 7.0 SDK and LLVM 19. Temporal support is disabled.
 
 "Experimental" status for Node.js is defined as:
 > Experimental: May not compile or test suite may not pass. The core team does not create releases for these platforms. Test failures on experimental platforms do not block releases. Contributions to improve support for these platforms are welcome.
@@ -62,6 +64,8 @@ Builds are published at <https://unofficial-builds.nodejs.org/download/release/>
 | linux-x64-debug | v18 - v23 | v24+: C++ compiler too old ([#180]) |
 | linux-x64-pointer-compression | v14 - v22 | v23+: CentOS 7 toolchain too old ([#155], [#158]) |
 | linux-arm64-pointer-compression | v22.17+, v24.2+, v26.x | Added in [#260] |
+| openharmony-arm64 | v22.20+, v24.9+, v26.x | Cross-compiled with OpenHarmony LLVM 19 |
+| openharmony-x64 | v22.20+, v24.9+, v26.x | Cross-compiled with OpenHarmony LLVM 19 |
 | linux-armv6l | v16 - v23 | v24+: cross-compiler failure ([#179]) |
 
 ### Archived recipes
