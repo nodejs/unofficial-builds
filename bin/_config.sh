@@ -2,11 +2,12 @@
 # most popular/important ones first. Recipes with a should-build.sh that gates
 # them out for a given version are skipped instantly.
 #
-# centos7-toolchain is a shared base image, not a build recipe: it must be
-# listed before the recipes that FROM it so prepare-images.sh builds it first,
-# and its should-build.sh always declines so build.sh never runs it.
+# Toolchain recipes are shared base images, not build recipes themselves: they
+# must be listed before the recipes that FROM them so prepare-images.sh builds
+# them first, and their should-build.sh always declines so build.sh skips them.
 recipes=(
   "centos7-toolchain"
+  "openharmony-toolchain"
 
   # Active recipes, ordered by likely popularity
   "headers"
@@ -19,6 +20,9 @@ recipes=(
   "arm64-pointer-compression" # v22.17+, v24.2+, v26
 
   "musl" # Officially supported, can be dropped after 26 goes EOL
+
+  "openharmony-arm64" # v22.20+, v24.9+, v26
+  "openharmony-x64"   # v22.20+, v24.9+, v26
 
   # Legacy recipes, gated to the v22 line only; these sunset when v22 goes EOL
   # (April 2027) unless their toolchains are modernised for v24+. Recipes whose
